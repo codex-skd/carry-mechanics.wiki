@@ -1,0 +1,1 @@
+Carry Mechanics is a fork of [Carry On](https://www.curseforge.com/minecraft/mc-mods/carry-on) by Tschipp and PurpliciousCow, distributed under the LGPL-3.0-or-later license. Not affiliated with or endorsed by the original authors.
