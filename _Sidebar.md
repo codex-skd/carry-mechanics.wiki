@@ -1,11 +1,10 @@
-**[Home](Home)**
+[Home](Home)
 
-- [Getting started](Getting-Started)
+- [Getting Started](Getting-Started)
 - [Carrying](Carrying)
+- [Commands](Commands)
+- [Scripts](Scripts)
 - [Configuration](Configuration)
 - [Tags](Tags)
-- [Scripts](Scripts)
-- [Commands](Commands)
-- [Credits and license](Credits-and-License)
-
-[Source code](https://github.com/codex-skd/carry-mechanics) · [Issues](https://github.com/codex-skd/carry-mechanics/issues)
+- [Compatibility](Compatibility)
+- [Credits and License](Credits-and-License)

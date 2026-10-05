@@ -1,32 +1,81 @@
 # Tags
 
-> Applies to all versions. `hostile_pickup_whitelist` does not exist on NeoForge 26.1.2 and Fabric 26.2.
+> Applies to Carry Mechanics across all supported versions.
 
-What can be carried is controlled with block and entity type **tags** in the `carry_mechanics` namespace. Change them with a datapack: `data/carry_mechanics/tags/block/…` and `data/carry_mechanics/tags/entity_type/…` (on Forge 1.20.1 the folders are `blocks/` and `entity_types/`).
+What is carryable, and what can be stacked, is decided by **datapack tags** rather than by config alone.
+That means a modpack — or a server — can change the rules without touching any settings.
 
-| Tag | Type | Used when |
-|---|---|---|
-| `carry_mechanics:block_blacklist` | block | `useWhitelistBlocks = false` (default): these blocks **cannot** be picked up. |
-| `carry_mechanics:block_whitelist` | block | `useWhitelistBlocks = true`: **only** these blocks can be picked up. |
-| `carry_mechanics:entity_blacklist` | entity type | `useWhitelistEntities = false` (default): these entities cannot be picked up. |
-| `carry_mechanics:entity_whitelist` | entity type | `useWhitelistEntities = true`: only these entities can be picked up. |
-| `carry_mechanics:stacking_blacklist` | entity type | `useWhitelistStacking = false` (default): nothing can be stacked on these entities. |
-| `carry_mechanics:stacking_whitelist` | entity type | `useWhitelistStacking = true`: only these entities can have others stacked on them. |
-| `carry_mechanics:hostile_pickup_whitelist` | entity type | Hostile mobs in this tag can be picked up even with `pickupHostileMobs = false`. |
+## The seven tags
 
-The lists add to the other rules in [Carrying](Carrying): for example a block in the whitelist still needs a block entity unless `pickupAllBlocks = true`.
+```
+carry_mechanics:block/block_whitelist
+carry_mechanics:block/block_blacklist
+carry_mechanics:entity_type/entity_whitelist
+carry_mechanics:entity_type/entity_blacklist
+carry_mechanics:entity_type/stacking_whitelist
+carry_mechanics:entity_type/stacking_blacklist
+carry_mechanics:entity_type/hostile_pickup_whitelist
+```
 
-All lists are empty by default, except `hostile_pickup_whitelist`, which contains `warlockery:goblin` and `warlockery:hobgoblin` (optional entries, ignored if that mod is not installed).
+All seven are under the mod's own namespace, so a datapack overrides them with the usual
+`data/<your-namespace>/tags/...` layout.
 
-## Example
+## Whitelist or blacklist — it is a config switch, not a separate tag
 
-`data/carry_mechanics/tags/block/block_blacklist.json` (`tags/blocks/` on Forge 1.20.1) in a datapack, to forbid carrying spawners and ender chests:
+This is the part that catches people. There are **pairs** of tags, and a config option decides which
+one the mod reads:
+
+| Config | Default | Then the mod reads |
+| --- | --- | --- |
+| `useWhitelistBlocks` | `false` | `block_blacklist` — the list is what is **disallowed** |
+| `useWhitelistEntities` | `false` | `entity_blacklist` — **disallowed** |
+| `useWhitelistStacking` | `false` | `stacking_blacklist` — **disallowed** |
+
+Set a `useWhitelist*` option to `true` and the same tag file becomes the **allow list** instead.
+
+**In blacklist mode an empty tag means everything is allowed.** That is the default behaviour, and it is
+what makes the mod work out of the box.
+
+**In whitelist mode an empty tag means nothing is allowed** — so switching a `useWhitelist*` to `true`
+without filling the tag in will appear to break carrying entirely. That is the single most likely
+cause of "I turned the whitelist on and now I cannot carry anything".
+
+## The three decisions
+
+| Question | Block | Entity | Stacking |
+| --- | --- | --- | --- |
+| Can it be picked up? | `block_*` | `entity_*` | — |
+| Can it be stacked? | — | — | `stacking_*` |
+| Can it be picked up while hostile? | — | `hostile_pickup_whitelist` | — |
+
+`hostile_pickup_whitelist` is the one the README does not list, and it is the tag that matters when
+`pickupHostileMobs` is enabled: it defines **which** hostile mobs you are allowed to grab.
+
+## Datapacks are the supported way to change this
+
+Because these are ordinary Minecraft tags, a **datapack** can extend them the usual way — with `add`
+and `remove` entries against the mod's namespace:
 
 ```json
 {
-  "values": [
-    "minecraft:spawner",
-    "minecraft:ender_chest"
-  ]
+  "replace": false,
+  "values": [],
+  "add": ["minecraft:chest", "minecraft:furnace"]
 }
 ```
+
+So a pack that wants to forbid one specific item in an otherwise permissive pack does it with a datapack,
+not by asking players to edit a TOML. See [Configuration](Configuration) for the config side.
+
+## Default state
+
+The mod ships all seven tag files, empty, with blacklist behaviour active by default. That combination
+means **out of the box only blocks with tile entities are carryable, and any entity is** — subject to the
+`false`-by-default options like `pickupHostileMobs`.
+
+## Scripting goes further
+
+Tags decide *what* is carryable. **Scripts** decide *when* — datapack-driven conditions and custom
+commands. Where a tag is an identity check, a script can depend on game state.
+
+Controlled by `useScripts`, on by default. See [Configuration](Configuration).

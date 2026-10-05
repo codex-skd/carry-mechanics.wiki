@@ -1,32 +1,84 @@
-# Getting started
+# Getting Started
 
-> Applies to all versions. Only the loader and Java version differ (see [Home](Home#versions)).
+> Applies to Carry Mechanics across all supported versions.
 
-## Installation
+## Requirements
 
-Install Carry Mechanics on the **server and every client**:
+| | |
+| --- | --- |
+| Minecraft | 1.20.1, 1.21.1, 26.1.2 or 26.2 |
+| Loader | NeoForge, Fabric or **Forge** |
+| **Required mods** | **none** |
 
-1. Install the loader of your build: Forge 47.4.23 (1.20.1), NeoForge (1.21.1, 26.1.2, 26.2) or Fabric Loader 0.19.3 with Fabric API (26.2).
-2. Put the Carry Mechanics JAR for your Minecraft version and loader in the `mods` folder.
-3. Start the game. The config is created on the first launch (see [Configuration](Configuration)).
+No dependencies at all.
 
-## Controls
+## Install it
 
-| Action | How |
-|---|---|
-| Pick up a block or entity | **Crouch** (sneak key, Left Shift by default) and **right-click** it with **both hands empty** |
-| Place a block | Right-click the face of a block where it should go |
-| Put down an entity | Right-click a block |
-| Stack an entity on another | While carrying an entity, right-click another entity |
+Drop the JAR in `mods/`. Nothing to configure to make it work.
 
-Picking up is not possible in Adventure or Spectator mode.
+## The controls
 
-The controls menu also lists a **Carry** key binding (Left Shift by default). In the current versions it is registered but not used: picking up always uses the sneak key.
+| Action | Control |
+| --- | --- |
+| **Pick up** | Hold **Left Shift** and right-click |
+| **Place** | Right-click on any surface |
+| **Stack an entity** | Right-click a carried entity onto a target |
 
-## Quick tour
+**Left Shift, not right Shift.** That detail catches people out.
 
-1. Empty both hands, crouch next to a chest and right-click it: you are now carrying the chest with everything inside.
-2. Walk somewhere else (you are slowed down and cannot jump) and right-click the ground to set it down.
-3. Crouch and right-click a sheep to carry it; right-click a cow while carrying the sheep to stack the sheep on the cow.
+## What you can carry
 
-See [Carrying](Carrying) for the exact rules.
+**Blocks with tile entities** — chests, furnaces, spawners, and anything else that holds data —
+picked up without being broken, contents and all.
+
+**Entities** — animals, villagers and other mobs.
+
+Whether a specific thing is carryable comes from **datapack tags** rather than only the config, so a
+modpack can decide. See [Tags](Tags).
+
+## Slowness
+
+Heavier objects slow you down, and **the multiplier is configurable per type** — blocks and entities
+have separate settings. See [Configuration](Configuration).
+
+## Commands
+
+| | |
+| --- | --- |
+| `/carrymechanics debug` | Show current carry data |
+| `/carrymechanics clear [player]` | **Deletes** what you are carrying — it is not placed |
+| `/carrymechanics place [player]` | Place the carried object at the player's position |
+
+**`clear` destroys the carried block or entity rather than dropping it.** If you are carrying a chest
+with items in it, that deletes the chest and its contents. Use `place` to put it down safely.
+
+Full detail on [Commands](Commands).
+
+## Configuration
+
+In the mod's config screen, or directly in:
+
+```
+config/carry_mechanics-common.toml
+```
+
+**25+ options**, all documented in [Configuration](Configuration). Nothing needs changing.
+
+## Scripting
+
+Beyond tags, Carry Mechanics supports **datapack-driven scripts with conditions and custom commands** —
+so behaviour can be conditioned on game state rather than only on item identity. That is the most
+powerful part of the mod and the least obvious — datapack JSON with commands that fire when an object
+is picked up, while it is carried, and when it is put down. See [Scripts](Scripts).
+
+## Uninstalling
+
+Remove the JAR. Nothing is stored in saves and no blocks or items are added.
+
+**One thing to be careful about:** anything you are carrying when you remove the mod is gone with it.
+Drop what you are holding first.
+
+## Note on the versions
+
+This mod spans an unusually wide range — 1.20.1 through 26.2, across three loaders. See
+[Compatibility](Compatibility) for what that means, including the Forge branch being a beta.

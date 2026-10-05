@@ -1,39 +1,61 @@
 # Carry Mechanics
 
-**Carry Mechanics** lets you pick up, carry and place blocks (keeping their contents: chests, furnaces, spawners…) and living entities with your bare hands. No items or tools: crouch, right-click, and carry it where you want.
+Pick up, carry and place blocks and entities with your bare hands. No items, no tools.
 
-> Carry Mechanics is a fork of **Carry On** by **Tschipp** and **PurpliciousCow**, with its own gameplay dynamics (crouch-to-pick-up, grab rules, carry conditions and rendering), distributed under **LGPL-3.0-or-later**. It is not affiliated with or endorsed by the Carry On authors. See [Credits and license](Credits-and-License).
+Chests, furnaces, spawners, animals, villagers — grab them with **Left Shift + right-click**, walk, and
+put them down anywhere. Heavier things slow you down.
+
+Source: <https://github.com/codex-skd/carry-mechanics>
+Issues: <https://github.com/codex-skd/carry-mechanics/issues>
 
 ## Versions
 
-| Minecraft | Loader | Carry Mechanics | Java | Branch |
-|---|---|---|---|---|
-| 1.20.1 | Forge 47.4.23 | 0.0.0-beta.1 | 17 | `minecraft/1.20.1/forge-47.4.23/main` |
-| 1.21.1 | NeoForge 21.1.249 | 1.0.1 | 21 | `minecraft/1.21.1/neoforge-21.1.249/main` |
-| 26.1.2 | NeoForge 26.1.2.78 | 1.0.2 | 25 | `minecraft/26.1.2/neoforge-26.1.2.78/main` |
-| 26.2 | NeoForge 26.2.0.57 | 1.1.0 | 25 | `minecraft/26.2/neoforge-26.2.0.57/main` |
-| 26.2 | Fabric Loader 0.19.3 + Fabric API | 1.0.2 | 25 | `minecraft/26.2/fabric-0.19.3/main` |
-| 26.2 | NeoForge 26.2.0.45-beta *(legacy)* | 1.0.8 | 25 | `minecraft/26.2/neoforge-26.2.0.45-beta/main` |
-| 26.2 | NeoForge 26.2.0.41-beta *(legacy)* | 1.0.6 | 25 | `minecraft/26.2/neoforge-26.2.0.41-beta/main` |
-| 26.2 | NeoForge 26.2.0.37-beta *(legacy)* | 1.0.7 | 25 | `minecraft/26.2/neoforge-26.2.0.37-beta/main` |
+| Minecraft | Loader | Version |
+| --- | --- | --- |
+| 26.2 | NeoForge 26.2.0.57 | 1.1.0 |
+| 26.1.2 | NeoForge 26.1.2.78 | 1.0.2 |
+| 26.2 | Fabric 0.19.5 | 1.0.2 |
+| 1.21.1 | NeoForge 21.1.249 | 1.0.1 |
+| 1.20.1 | Forge | 0.0.0-beta.1 |
 
-### What is the same everywhere
+## At a glance
 
-- How picking up, carrying, placing and stacking work ([Carrying](Carrying)).
-- The config options and their defaults ([Configuration](Configuration)).
-- The whitelist/blacklist tags ([Tags](Tags)), the datapack scripts ([Scripts](Scripts)) and the `/carrymechanics` command ([Commands](Commands)).
+| | |
+| --- | --- |
+| Dependencies | **none** |
+| Config options | **25+** |
+| Tags | 6, via datapacks |
+| Scripting | datapack-powered |
+| Blocks or items added | **none** |
 
-### What changes between builds
+## Controls
 
-- **Config file**: NeoForge and Forge use `carry_mechanics-common.toml` and `carry_mechanics-client.toml` (with an in-game config screen); Fabric uses `config/carry_mechanics.json`.
-- **Hostile pickup exceptions**: the `hostile_pickup_whitelist` tag exists on every build except NeoForge 26.1.2 and Fabric 26.2.
-- The legacy NeoForge 26.2 betas behave like the current 26.2 build; the current NeoForge 26.2 build is 26.2.0.57.
+| Action | Control |
+| --- | --- |
+| **Pick up** | **Left Shift** + right-click |
+| **Place** | Right-click on any surface |
+| **Stack an entity** | Right-click a carried entity onto a target |
 
-## Pages
+## What it does
 
-- [Getting started](Getting-Started): installation and controls.
-- [Carrying](Carrying): what can be picked up, what happens while carrying, placing and stacking.
-- [Configuration](Configuration) · [Tags](Tags) · [Scripts](Scripts) · [Commands](Commands)
-- [Credits and license](Credits-and-License)
+- **Pick up blocks with tile entities** — chests, furnaces, spawners, and anything else that holds
+  data — without breaking them.
+- **Pick up entities** — animals, villagers and other mobs.
+- **Stack carried entities** on top of other entities.
+- **Slowness scales with weight.** Heavier objects slow you down more, configurable per type.
+- **Datapack tags** for allow and deny lists, so a pack can decide what is carryable.
+- **Scripting** — datapack-driven scripts with conditions and custom commands.
 
-Source code: [codex-skd/carry-mechanics](https://github.com/codex-skd/carry-mechanics) · Bugs and suggestions: [issue tracker](https://github.com/codex-skd/carry-mechanics/issues)
+See [Configuration](Configuration), [Tags](Tags) and [Scripts](Scripts).
+
+## Where to start
+
+- [Getting Started](Getting-Started) — install and the controls.
+- [Carrying](Carrying) — how carrying actually behaves, and what it does to you.
+- [Commands](Commands) — including the one that **deletes** what you are holding.
+- [Scripts](Scripts) — datapack JSON that runs commands on pickup, carry and place.
+- [Configuration](Configuration) — the 25+ options.
+- [Tags](Tags) — deciding what is carryable, via datapacks.
+- [Compatibility](Compatibility) — loaders, versions, and the Forge outlier.
+- [Credits and License](Credits-and-License) — **read this one**: this is a fork, and the licence
+  obligations are specific.
