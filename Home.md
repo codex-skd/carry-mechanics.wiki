@@ -15,7 +15,7 @@ Issues: <https://github.com/codex-skd/carry-mechanics/issues>
 | 26.2 | NeoForge 26.2.0.57 | 1.1.0 |
 | 26.1.2 | NeoForge 26.1.2.78 | 1.0.2 |
 | 26.2 | Fabric 0.19.5 | 1.0.2 |
-| 1.21.1 | NeoForge 21.1.249 | 1.0.1 |
+| 1.21.1 | NeoForge 21.1.259 | 1.0.2 |
 | 1.20.1 | Forge | 0.0.0-beta.1 |
 
 ## At a glance
