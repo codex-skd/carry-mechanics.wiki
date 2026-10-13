@@ -59,3 +59,7 @@ See [Configuration](Configuration), [Tags](Tags) and [Scripts](Scripts).
 - [Compatibility](Compatibility) — loaders, versions, and the Forge outlier.
 - [Credits and License](Credits-and-License) — **read this one**: this is a fork, and the licence
   obligations are specific.
+
+---
+
+Carry Mechanics is by Stalking Dragons, licensed LGPL-3.0-or-later. It is a modified fork of Carry On by Tschipp and PurpliciousCow, whose original copyright is retained. Not affiliated with or endorsed by the Carry On authors.
