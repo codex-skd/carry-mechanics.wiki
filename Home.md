@@ -12,17 +12,18 @@ Issues: <https://github.com/codex-skd/carry-mechanics/issues>
 
 | Minecraft | Loader | Version |
 | --- | --- | --- |
-| 26.2 | NeoForge 26.2.0.57 | 1.1.0 |
-| 26.1.2 | NeoForge 26.1.2.78 | 1.0.2 |
-| 26.2 | Fabric 0.19.5 | 1.0.2 |
-| 1.21.1 | NeoForge 21.1.259 | 1.0.2 |
-| 1.20.1 | Forge | 0.0.0-beta.1 |
+| 26.2 | NeoForge 26.2.0.57 | 1.1.6 |
+| 26.1.2 | NeoForge 26.1.2.78 | 1.0.8 |
+| 26.2 | Fabric 0.19.5 | 1.0.8 |
+| 1.21.1 | NeoForge 21.1.259 | 1.0.8 |
+| 1.20.1 | Forge | 0.0.0-beta.7 |
 
 ## At a glance
 
 | | |
 | --- | --- |
 | Dependencies | **none** |
+| Languages | 12 (English, Spanish, Portuguese, French, German, Italian, Russian, Polish, Japanese, Korean, Chinese) |
 | Config options | **25+** |
 | Tags | 6, via datapacks |
 | Scripting | datapack-powered |
