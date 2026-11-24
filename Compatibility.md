@@ -6,38 +6,60 @@
 
 | Loader | Minecraft | Supported |
 | --- | --- | --- |
-| NeoForge | 1.21.1 | Yes — 21.1.249 |
-| NeoForge | 26.1.2 | Yes — 26.1.2.78 |
+| NeoForge | 26.3 | Yes — 26.3.0.102 |
+| Forge | 26.3 | Yes — 66.1.5 (beta) |
+| Fabric | 26.3 | Yes — 0.20.1 (beta) |
 | NeoForge | 26.2 | Yes — 26.2.0.57 |
-| Fabric | 26.2 | Yes — 0.19.5 |
-| **Forge** | **1.20.1** | **Yes — beta** |
+| Forge | 26.2 | Yes — 65.1.6 (beta) |
+| Fabric | 26.2 | Yes — 0.19.3 |
+| NeoForge | 26.1.2 | Yes — 26.1.2.78 |
+| Forge | 26.1.2 | Yes — 64.1.6 (beta) |
+| Fabric | 26.1.2 | Yes — 0.19.3 (beta) |
+| NeoForge | 1.21.1 | Yes — 21.1.259 |
+| Forge | 1.21.1 | Yes — 52.1.21 (beta) |
+| Fabric | 1.21.1 | Yes — 0.16.14 (beta) |
+| **Forge** | **1.20.1** | **Yes — 47.4.23 (beta)** |
+| Fabric | 1.20.1 | Yes — 0.16.14 (beta) |
 
 ## Dependencies
 
-**None.** Carry Mechanics declares only `minecraft` and its loader. Nothing else is required.
+**None** on NeoForge and Forge. **The Fabric builds also require Fabric API** (as stated on the
+CurseForge page); Carry Mechanics itself declares only `minecraft`, its loader and Fabric API on Fabric.
 
 ## An unusually wide version range
 
 | Minecraft | Loader | Version |
 | --- | --- | --- |
-| 26.2 | NeoForge | 1.1.0 |
-| 26.2 | Fabric | 1.0.2 |
-| 26.1.2 | NeoForge | 1.0.2 |
-| 1.21.1 | NeoForge | 1.0.1 |
-| **1.20.1** | **Forge** | **0.0.0-beta.1** |
+| 26.3 | NeoForge | 0.0.0-beta.3 |
+| 26.3 | Forge | 0.0.0-beta.3 |
+| 26.3 | Fabric | 0.0.0-beta.3 |
+| 26.2 | NeoForge | 1.1.7 |
+| 26.2 | Forge | 0.0.0-beta.3 |
+| 26.2 | Fabric | 1.0.9 |
+| 26.1.2 | NeoForge | 1.0.9 |
+| 26.1.2 | Forge | 0.0.0-beta.3 |
+| 26.1.2 | Fabric | 0.0.0-beta.3 |
+| 1.21.1 | NeoForge | 1.0.9 |
+| 1.21.1 | Forge | 0.0.0-beta.3 |
+| 1.21.1 | Fabric | 0.0.0-beta.3 |
+| **1.20.1** | **Forge** | **0.0.0-beta.8** |
+| 1.20.1 | Fabric | 0.0.0-beta.2 |
 
-**1.20.1 on Forge is a beta** and is a version behind everything else — it is the oldest supported line,
-not a peer of the others.
+Across the five Minecraft versions and three loaders there are fourteen builds. **The NeoForge, Forge and
+Fabric lines of the same Minecraft version are versioned independently**: a NeoForge build, a Forge build and a
+Fabric build for the same game version can be on different versions, and they are not in step.
 
-Note also that **the NeoForge and Fabric 26.2 lines version independently**: NeoForge is on 1.1.0 while
-Fabric is on 1.0.2. They are not in step, and the Fabric build is not feature-identical.
+**The Forge and Fabric builds are beta on every line except Fabric 26.2** (`1.0.9`). The NeoForge builds
+are stable on 1.21.1, 26.1.2 and 26.2, and beta on 26.3.
 
-Java 21 for the 26.x lines; the 1.20.1 Forge branch predates that requirement.
+Java 25 for the 26.x lines, Java 21 for 1.21.1 and Java 17 for 1.20.1. **The Fabric builds also require
+Fabric API.**
 
 ## Forge support
 
-This is the **only Forge branch in the collection**, and it is a beta. If you are on 1.20.1 you need
-it; if you are on anything newer, use NeoForge or Fabric.
+Forge builds exist for **all five Minecraft versions, 1.20.1 through 26.3**, and every one of them is a
+beta. On 1.20.1 the choice is Forge or Fabric — there is no NeoForge 1.20.1 build; on 1.21.1, 26.1.2,
+26.2 and 26.3 you can pick NeoForge, Forge or Fabric.
 
 ## Interacting with other carry mods
 

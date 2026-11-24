@@ -38,7 +38,7 @@ This is **a modified derivative, not a drop-in copy**. Gameplay dynamics differ 
 - rendering
 
 It has also been ported and reworked across **five Minecraft versions on three loaders** — 1.20.1 through
-26.2, on Forge, NeoForge and Fabric.
+26.3, on Forge, NeoForge and Fabric.
 
 ## A note on attribution consistency
 

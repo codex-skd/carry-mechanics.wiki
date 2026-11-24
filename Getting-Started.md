@@ -6,11 +6,11 @@
 
 | | |
 | --- | --- |
-| Minecraft | 1.20.1, 1.21.1, 26.1.2 or 26.2 |
+| Minecraft | 1.20.1, 1.21.1, 26.1.2, 26.2 or 26.3 |
 | Loader | NeoForge, Fabric or **Forge** |
-| **Required mods** | **none** |
+| **Required mods** | **none** (Fabric API for Fabric builds) |
 
-No dependencies at all.
+No dependencies on NeoForge or Forge; **Fabric builds require Fabric API**.
 
 ## Install it
 
@@ -80,5 +80,6 @@ Drop what you are holding first.
 
 ## Note on the versions
 
-This mod spans an unusually wide range — 1.20.1 through 26.2, across three loaders. See
-[Compatibility](Compatibility) for what that means, including the Forge branch being a beta.
+This mod spans an unusually wide range — 1.20.1 through 26.3, across three loaders. See
+[Compatibility](Compatibility) for what that means. The Forge builds are beta on every version, and most
+Fabric builds are beta too (only Fabric 26.2 is stable).
