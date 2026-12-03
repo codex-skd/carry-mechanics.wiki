@@ -36,10 +36,10 @@ CurseForge page); Carry Mechanics itself declares only `minecraft`, its loader a
 | 26.2 | NeoForge | 1.1.7 |
 | 26.2 | Forge | 0.0.0-beta.3 |
 | 26.2 | Fabric | 1.0.9 |
-| 26.1.2 | NeoForge | 1.0.9 |
+| 26.1.2 | NeoForge | 1.0.10 |
 | 26.1.2 | Forge | 0.0.0-beta.3 |
 | 26.1.2 | Fabric | 0.0.0-beta.3 |
-| 1.21.1 | NeoForge | 1.0.9 |
+| 1.21.1 | NeoForge | 1.0.10 |
 | 1.21.1 | Forge | 0.0.0-beta.3 |
 | 1.21.1 | Fabric | 0.0.0-beta.3 |
 | **1.20.1** | **Forge** | **0.0.0-beta.8** |
